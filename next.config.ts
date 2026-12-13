@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/:path*", has: [{ type: "host", value: "herex-col.vercel.app" }], destination: "https://www.byherex.com/:path*", permanent: true },
       { source: "/payment/success.html", destination: "/payment/success", permanent: false },
       { source: "/payment/cancel.html", destination: "/payment/cancel", permanent: false },
       { source: "/payment/failure.html", destination: "/payment/failure", permanent: false },
