@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { MetaPixel } from "./meta-pixel";
+
 export const metadata: Metadata = {
   title: "HEREX — Digital Content Production | Ivan Orozco",
   description:
@@ -20,7 +22,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <MetaPixel />
+      </body>
     </html>
   );
 }

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { trackMetaEvent } from "../../meta-pixel";
 import styles from "../payment-result.module.css";
 
 type ConfirmationState = "confirming" | "success" | "error";
 
 interface CaptureResponse {
   error?: string;
-  transaction?: { paymentStatus?: string };
+  transaction?: { paymentStatus?: string; amount?: number; currency?: string; planName?: string; providerOrderId?: string };
 }
 
 export function PaymentConfirmation() {
@@ -45,6 +46,11 @@ export function PaymentConfirmation() {
           throw new Error("The payment is not yet marked as completed.");
         }
 
+        trackMetaEvent("Purchase", {
+          value: data.transaction?.amount,
+          currency: data.transaction?.currency || "USD",
+          content_name: data.transaction?.planName,
+        });
         setState("success");
         setMessage(
           "Your payment was confirmed by the server. HEREX will review the order and contact you with the next steps.",

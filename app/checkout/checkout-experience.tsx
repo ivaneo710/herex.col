@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { trackMetaEvent } from "../meta-pixel";
 import styles from "./checkout.module.css";
 
 interface CheckoutBase {
@@ -36,6 +37,14 @@ export function CheckoutExperience({ checkout }: CheckoutExperienceProps) {
   const [reference, setReference] = useState("");
   const [error, setError] = useState("");
   const [checkoutState, setCheckoutState] = useState<CheckoutState>("idle");
+
+  useEffect(() => {
+    trackMetaEvent("InitiateCheckout", {
+      currency: checkout.currency,
+      ...(fixedAmount ? { value: fixedAmount } : {}),
+      content_name: checkout.title,
+    });
+  }, [checkout.currency, checkout.title, fixedAmount]);
 
   const numericAmount = useMemo(() => Number.parseFloat(amount) || 0, [amount]);
   const formattedAmount = formatMoney(numericAmount, checkout.currency);
