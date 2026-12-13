@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: "HEREX — Digital Content Production | Ivan Orozco",
   description:
     "Post-production, editing, web development, and content strategy for brands and businesses. Made by Ivan Orozco.",
+  // Server-rendered in <head> so Meta's crawler can read it (Business Settings > Domains).
+  other: {
+    "facebook-domain-verification": "t8ivc05ltrvj974ozkbf14d0j5gzc9",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
