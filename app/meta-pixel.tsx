@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -21,11 +20,14 @@ export function trackMetaEvent(event: string, params?: Record<string, unknown>) 
   }
 }
 
+// The base pixel (init + first PageView) loads synchronously from <head> in layout.tsx,
+// so fbq is always defined before any component mounts and mount-time events
+// (InitiateCheckout, Purchase) fire reliably. This component only handles the
+// single-page-app route changes and the WhatsApp-click Contact event.
 export function MetaPixel() {
   const pathname = usePathname();
   const firstRender = useRef(true);
 
-  // The base code fires the first PageView; later client-side route changes fire their own.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
@@ -49,27 +51,5 @@ export function MetaPixel() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  return (
-    <>
-      <Script id="meta-pixel" strategy="afterInteractive">
-        {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '${META_PIXEL_ID}');
-fbq('track', 'PageView');`}
-      </Script>
-      <noscript>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          height="1"
-          width="1"
-          style={{ display: "none" }}
-          alt=""
-          src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-        />
-      </noscript>
-    </>
-  );
+  return null;
 }
