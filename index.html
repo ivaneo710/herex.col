@@ -1599,11 +1599,11 @@ body.rx-sheet-open{overflow:hidden!important}
         <span class="rh-s">por Ivan Orozco</span>
       </div>
       <div class="vcollage">
-        <div class="vclip"><video class="vclipv" autoplay loop muted playsinline preload="metadata" src="https://dl.dropboxusercontent.com/scl/fi/q231mbemd5tvvir3oxay5/22.mp4?rlkey=3tlsuj2cpwfootxluwvo33vm9&amp;raw=1"></video></div>
-        <div class="vclip"><video class="vclipv" autoplay loop muted playsinline preload="metadata" src="https://dl.dropboxusercontent.com/scl/fi/rktvljoi3nluj6mrhy1h9/MINE.mov?rlkey=f52lm6r1xhrr53jp76uaio1rv&amp;raw=1"></video></div>
-        <div class="vclip"><video class="vclipv" autoplay loop muted playsinline preload="metadata" src="https://dl.dropboxusercontent.com/scl/fi/9owoj3n2svgioipyfuf2q/REINO.mp4?rlkey=bov8o4putpcue9gl1r6h02s96&amp;raw=1"></video></div>
-        <div class="vclip"><video class="vclipv" autoplay loop muted playsinline preload="metadata" src="https://dl.dropboxusercontent.com/scl/fi/7y79jisczkuwwhqswcpfi/03-1.mp4?rlkey=a6o2ai6huxxrxzhkyrkdh4o9k&amp;raw=1"></video></div>
-        <div class="vclip"><video class="vclipv" autoplay loop muted playsinline preload="metadata" src="https://dl.dropboxusercontent.com/scl/fi/p7iedeq2x2089rv7aua8e/VIDEO-IVAN.mp4?rlkey=4oc25tfhwjew66gs5uvyxpomh&amp;raw=1"></video></div>
+        <div class="vclip"><video class="vclipv" loop muted playsinline preload="none" data-src="https://dl.dropboxusercontent.com/scl/fi/q231mbemd5tvvir3oxay5/22.mp4?rlkey=3tlsuj2cpwfootxluwvo33vm9&amp;raw=1"></video></div>
+        <div class="vclip"><video class="vclipv" loop muted playsinline preload="none" data-src="https://dl.dropboxusercontent.com/scl/fi/rktvljoi3nluj6mrhy1h9/MINE.mov?rlkey=f52lm6r1xhrr53jp76uaio1rv&amp;raw=1"></video></div>
+        <div class="vclip"><video class="vclipv" loop muted playsinline preload="none" data-src="https://dl.dropboxusercontent.com/scl/fi/9owoj3n2svgioipyfuf2q/REINO.mp4?rlkey=bov8o4putpcue9gl1r6h02s96&amp;raw=1"></video></div>
+        <div class="vclip"><video class="vclipv" loop muted playsinline preload="none" data-src="https://dl.dropboxusercontent.com/scl/fi/7y79jisczkuwwhqswcpfi/03-1.mp4?rlkey=a6o2ai6huxxrxzhkyrkdh4o9k&amp;raw=1"></video></div>
+        <div class="vclip"><video class="vclipv" loop muted playsinline preload="none" data-src="https://dl.dropboxusercontent.com/scl/fi/p7iedeq2x2089rv7aua8e/VIDEO-IVAN.mp4?rlkey=4oc25tfhwjew66gs5uvyxpomh&amp;raw=1"></video></div>
       </div>
     </div>
     
@@ -2698,6 +2698,25 @@ window.addEventListener('load',()=>{const c=document.getElementById('p-crecimien
   function close(id){var el=document.getElementById(id);if(!el)return;el.setAttribute('aria-hidden','true');document.body.classList.remove('rx-sheet-open');try{var a=el.animate([{transform:'translateY(0)'},{transform:'translateY(100%)'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});a.onfinish=function(){el.classList.remove('open');a.cancel();};}catch(e){el.classList.remove('open');}}
   window.rxOpenSheet=open;window.rxCloseSheet=close;
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close('rx-pricing');});
+})();
+</script>
+<script>
+/* rxVclipLazy — load & play vertical clips only when visible (perf for mobile/ads) */
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('video.vclipv').forEach(function(v){ if(v.dataset.src&&!v.src){v.src=v.dataset.src;} var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); });
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){
+        if(v.dataset.src&&!v.getAttribute('src')){ v.setAttribute('src',v.dataset.src); try{v.load();}catch(_){} }
+        var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){});
+      } else if(!v.paused){ try{v.pause();}catch(_){} }
+    });
+  },{rootMargin:'250px 0px',threshold:0.15});
+  document.querySelectorAll('video.vclipv').forEach(function(v){ io.observe(v); });
 })();
 </script>
 </body>
